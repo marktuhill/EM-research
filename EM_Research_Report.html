@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerging Markets — Stock Selection & Portfolio Construction | March 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1929;
+  --deep: #06101F;
+  --mid: #132D4A;
+  --slate: #1E3A5F;
+  --steel: #4A6D8C;
+  --gold: #C9A55C;
+  --lgold: #E8D5A3;
+  --pgold: #F5EDD6;
+  --copper: #B87333;
+  --white: #FFFFFF;
+  --off: #F8F7F4;
+  --cream: #FAF8F5;
+  --lgray: #EEECEA;
+  --text: #2C3E50;
+  --tl: #5D6D7E;
+  --green: #2D8A4E;
+  --red: #C13B3B;
+  --amber: #D4880F;
+  --teal: #1A7F8A;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--cream); color: var(--text); -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: rgba(201,165,92,0.5); border-radius: 3px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlideIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse { 0%,100% { opacity:0.3; } 50% { opacity:0.7; } }
+@keyframes countUp { from { opacity:0; } to { opacity:1; } }
+.fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-d1 { transition-delay: 0.08s; }
+.fade-d2 { transition-delay: 0.16s; }
+.fade-d3 { transition-delay: 0.24s; }
+.fade-d4 { transition-delay: 0.32s; }
+
+/* ─── COVER ─── */
+.cover {
+  min-height: 100vh; min-height: 100dvh;
+  background: linear-gradient(170deg, var(--deep) 0%, var(--navy) 40%, var(--mid) 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 32px; position: relative; overflow: hidden;
+}
+.cover::before {
+  content:''; position:absolute; top:0; right:0; width:45%; height:100%;
+  background: linear-gradient(180deg, rgba(201,165,92,0.04), rgba(201,165,92,0.015), transparent);
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.cover-line-top, .cover-line-bot {
+  position:absolute; left:32px; right:32px; height:1px;
+  background: linear-gradient(90deg, var(--gold), rgba(201,165,92,0.25), transparent);
+}
+.cover-line-top { top: 48px; }
+.cover-line-bot { bottom: 48px; }
+.cover-inner { max-width: 680px; position: relative; z-index: 1; }
+.cover-tag {
+  font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 5px;
+  text-transform: uppercase; margin-bottom: 36px;
+  opacity:0; animation: fadeSlideIn 0.8s ease 0.2s forwards;
+}
+.cover h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(52px, 8vw, 82px); font-weight: 900; color: var(--white);
+  line-height: 1.02; letter-spacing: -1px; margin-bottom: 12px;
+  opacity:0; animation: fadeSlideIn 0.8s ease 0.4s forwards;
+}
+.cover-sub {
+  font-size: clamp(17px, 3vw, 27px); font-weight: 300; color: var(--lgold);
+  letter-spacing: 4px; text-transform: uppercase; line-height: 1.4;
+  opacity:0; animation: fadeSlideIn 0.8s ease 0.6s forwards;
+}
+.cover-accent {
+  width: 56px; height: 3px; margin: 36px 0;
+  background: linear-gradient(90deg, var(--gold), var(--copper));
+  opacity:0; animation: fadeSlideIn 0.8s ease 0.8s forwards;
+}
+.cover-meta {
+  display: flex; gap: 28px; flex-wrap: wrap; align-items: center;
+  opacity:0; animation: fadeSlideIn 0.8s ease 1s forwards;
+}
+.cover-date .m { font-family:'Playfair Display',serif; font-size:32px; font-weight:800; color:var(--gold); }
+.cover-date .y { font-family:'Playfair Display',serif; font-size:44px; font-weight:900; color:var(--white); line-height:1; margin-top:-4px; }
+.cover-detail { border-left:1px solid var(--steel); padding-left:28px; font-size:12px; color:var(--steel); line-height:1.9; }
+.scroll-cue {
+  position:absolute; bottom:64px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+.scroll-cue span { font-size:9px; color:var(--steel); letter-spacing:3px; text-transform:uppercase; }
+.scroll-cue i { width:1px; height:22px; background:linear-gradient(var(--steel), transparent); }
+
+/* ─── CONTENT WRAPPER ─── */
+.content { max-width: 880px; margin: 0 auto; padding: 16px 20px 80px; }
+@media(min-width:640px) { .content { padding: 20px 32px 80px; } }
+
+/* ─── SECTION BANNER ─── */
+.section-banner {
+  display: flex; align-items: stretch; margin: 56px 0 36px; border-radius: 6px;
+  overflow: hidden; box-shadow: 0 4px 20px rgba(11,25,41,0.14);
+}
+.section-banner .num {
+  background: linear-gradient(180deg, var(--gold), var(--copper));
+  padding: 16px 20px; display:flex; align-items:center; justify-content:center; min-width:54px;
+  font-family:'Playfair Display',serif; font-size:19px; font-weight:800; color:var(--deep);
+}
+.section-banner .title {
+  background: linear-gradient(135deg, var(--navy), var(--mid));
+  padding: 16px 28px; flex:1; display:flex; align-items:center;
+  font-size: 14px; font-weight: 700; color: var(--white); letter-spacing: 3px; text-transform: uppercase;
+}
+@media(min-width:640px) {
+  .section-banner .title { font-size: 15px; letter-spacing: 3.5px; }
+}
+
+/* ─── STAT CARDS ─── */
+.stats-grid { display: grid; gap: 14px; margin: 28px 0; }
+.stats-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+.stats-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media(min-width:640px) { .stats-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+.stat-card {
+  border-top: 3px solid var(--gold); border-radius: 0 0 7px 7px;
+  padding: 24px 16px 20px; text-align: center;
+  background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.09); }
+.stat-card.accent {
+  background: linear-gradient(135deg, var(--mid), var(--slate));
+  box-shadow: 0 6px 28px rgba(0,0,0,0.25);
+}
+.stat-card .val {
+  font-family:'Playfair Display',serif; font-size: clamp(26px,4vw,34px);
+  font-weight: 800; color: var(--navy); line-height: 1.1; margin-bottom: 7px; letter-spacing: -0.5px;
+}
+.stat-card.accent .val { color: var(--lgold); }
+.stat-card .lbl {
+  font-size: 9px; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase;
+  color: var(--tl);
+}
+.stat-card.accent .lbl { color: var(--steel); }
+
+/* ─── SUB HEADING ─── */
+.sub-head {
+  font-family:'Playfair Display',serif; font-size:17px; font-weight:700;
+  color: var(--mid); margin: 32px 0 14px; padding-left: 14px;
+  border-left: 3px solid var(--gold);
+}
+.h4 { font-size:14px; font-weight:700; color:var(--slate); margin:22px 0 8px; letter-spacing:0.2px; }
+
+/* ─── BODY TEXT ─── */
+.p { font-size:14px; line-height:1.82; color:var(--text); margin:0 0 16px; }
+.p strong { color: var(--navy); }
+
+/* ─── TABLES ─── */
+.tbl-wrap {
+  overflow-x: auto; margin: 18px 0; border-radius: 8px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.06); -webkit-overflow-scrolling: touch;
+}
+.tbl { width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px; }
+.tbl th {
+  background: linear-gradient(135deg, var(--navy), var(--mid));
+  color: var(--lgold); padding: 13px 14px;
+  font-weight: 700; font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase;
+  border-bottom: 2px solid var(--gold); white-space: nowrap;
+}
+.tbl th:first-child { text-align: left; }
+.tbl th:not(:first-child) { text-align: center; }
+.tbl td { padding: 11px 14px; border-bottom: 1px solid var(--lgray); transition: background 0.15s; }
+.tbl td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.tbl td:not(:first-child) { text-align: center; }
+.tbl tr:nth-child(even) { background: var(--off); }
+.tbl tr:nth-child(odd) { background: var(--white); }
+.tbl tr:hover td { background: rgba(245,237,214,0.35); }
+.tbl .left { text-align: left !important; }
+.tbl .hl-green { font-weight:700; color:var(--green); }
+.tbl .hl-red { font-weight:700; color:var(--red); }
+.tbl .hl-amber { font-weight:700; color:var(--amber); }
+.tbl .hl-teal { font-weight:700; color:var(--teal); }
+
+/* ─── SIGNAL DOTS ─── */
+.signal { display:inline-flex; align-items:center; gap:5px; font-weight:700; font-size:12px; letter-spacing:0.4px; }
+.signal .dot { width:9px; height:9px; border-radius:50%; }
+.signal.high { color:var(--green); }
+.signal.high .dot { background:var(--green); box-shadow:0 0 7px rgba(45,138,78,0.45); }
+.signal.med-high { color:var(--green); }
+.signal.med-high .dot { background:var(--green); box-shadow:0 0 7px rgba(45,138,78,0.35); }
+.signal.medium { color:var(--teal); }
+.signal.medium .dot { background:var(--teal); box-shadow:0 0 7px rgba(26,127,138,0.4); }
+.signal.med-low { color:var(--amber); }
+.signal.med-low .dot { background:var(--amber); box-shadow:0 0 7px rgba(212,136,15,0.4); }
+.signal.hold { color:var(--amber); }
+.signal.hold .dot { background:var(--amber); box-shadow:0 0 7px rgba(212,136,15,0.4); }
+
+/* ─── INSIGHT BOX ─── */
+.insight {
+  margin: 24px 0; border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0;
+  background: linear-gradient(135deg, rgba(245,237,214,0.3), var(--cream));
+  padding: 22px 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.insight .it { font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:7px; letter-spacing:0.2px; }
+.insight .ib { font-size:13px; color:var(--text); line-height:1.75; }
+.insight strong { color: var(--navy); }
+
+/* ─── SK HYNIX VALUATION CARD ─── */
+.val-card {
+  background: linear-gradient(135deg, var(--mid), var(--slate));
+  border-radius: 8px; padding: 24px 26px; margin: 20px 0;
+  box-shadow: 0 8px 32px rgba(11,25,41,0.22);
+  display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: baseline;
+}
+.val-card .vc-block small { font-size:11px; color:var(--steel); letter-spacing:1.8px; text-transform:uppercase; display:block; margin-bottom:2px; }
+.val-card .vc-block .big { font-family:'Playfair Display',serif; font-size:30px; font-weight:800; color:var(--lgold); }
+.val-card .vc-block .med { font-size:22px; font-weight:600; color:var(--white); }
+.val-card .vc-up {
+  background: rgba(45,138,78,0.18); border:1px solid var(--green); border-radius:6px;
+  padding: 8px 18px; text-align:center;
+}
+.val-card .vc-up small { font-size:10px; color:var(--green); letter-spacing:1.5px; text-transform:uppercase; display:block; }
+.val-card .vc-up .big { font-family:'Playfair Display',serif; font-size:26px; font-weight:800; color:var(--green); }
+
+/* ─── TAKEAWAY CARDS ─── */
+.tk-card {
+  display: flex; gap: 0; margin: 11px 0; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tk-card:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(0,0,0,0.1); }
+.tk-card .tk-num {
+  background: linear-gradient(180deg, var(--navy), var(--mid));
+  padding: 18px 16px; display:flex; align-items:flex-start; justify-content:center; min-width:50px;
+  font-family:'Playfair Display',serif; font-size:17px; font-weight:800; color:var(--gold);
+}
+.tk-card .tk-body { background: var(--white); padding: 16px 22px; flex:1; }
+.tk-card .tk-t { font-family:'Playfair Display',serif; font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+.tk-card .tk-b { font-size:12.5px; color:var(--text); line-height:1.72; }
+
+/* ─── DISCLAIMER ─── */
+.disclaimer { margin:56px 0 0; padding:20px 0 0; border-top:2px solid var(--gold); }
+.disclaimer .dt { font-size:9.5px; font-weight:700; color:var(--steel); letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.disclaimer .db { font-size:11px; color:var(--tl); line-height:1.82; }
+</style>
+</head>
+<body>
+
+<!-- ════════ COVER ════════ -->
+<div class="cover">
+  <div class="cover-line-top"></div>
+  <div class="cover-line-bot"></div>
+  <div class="cover-inner">
+    <div class="cover-tag">Institutional Research</div>
+    <h1>Emerging<br>Markets</h1>
+    <div class="cover-sub">Stock Selection &<br>Portfolio Construction</div>
+    <div class="cover-accent"></div>
+    <div class="cover-meta">
+      <div class="cover-date">
+        <div class="m">March</div>
+        <div class="y">2026</div>
+      </div>
+      <div class="cover-detail">
+        Stock-Level Valuation Analysis<br>
+        Country & Sector Weightings<br>
+        Model Portfolio Construction
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><i></i></div>
+</div>
+
+<!-- ════════ CONTENT ════════ -->
+<div class="content">
+
+  <!-- EXEC SUMMARY -->
+  <div class="section-banner fade-in"><div class="num">&nbsp;</div><div class="title">Executive Summary</div></div>
+
+  <div class="stats-grid cols-4">
+    <div class="stat-card accent fade-in"><div class="val" data-count="32" data-suffix="%">32%</div><div class="lbl">EM Discount to DM</div></div>
+    <div class="stat-card fade-in fade-d1"><div class="val">21–29%</div><div class="lbl">EM Earnings Growth</div></div>
+    <div class="stat-card accent fade-in fade-d2"><div class="val" data-count="56.8" data-suffix="%">56.8%</div><div class="lbl">SK Hynix DCF Upside</div></div>
+    <div class="stat-card fade-in fade-d3"><div class="val">0th</div><div class="lbl">India Positioning %ile</div></div>
+  </div>
+
+  <div class="fade-in">
+    <p class="p">Emerging markets present a generational valuation opportunity. The MSCI EM Index trades at a <strong>32% forward P/E discount</strong> to developed markets—the widest gap in over 15 years—while delivering materially superior earnings growth. Within this broad opportunity, stock selection is paramount: the top 10 holdings drive 32% of index returns, and equal-weight strategies outperformed cap-weight by nearly 8 percentage points in 2025.</p>
+    <p class="p">Our highest-conviction ideas center on three themes: <strong>Korean memory semiconductors</strong> (SK Hynix, Samsung) where DCF analysis reveals substantial mispricing, <strong>Indian financials</strong> (HDFC Bank, ICICI Bank) where positioning has reached historically extreme lows, and <strong>selective Chinese internet</strong> (Tencent, Alibaba) where AI monetization catalysts are underappreciated.</p>
+  </div>
+
+  <!-- 01 INDEX STRUCTURE -->
+  <div class="section-banner fade-in"><div class="num">01</div><div class="title">Index Structure & Composition</div></div>
+
+  <div class="fade-in">
+    <p class="p">The MSCI EM Index comprises <strong>1,196 constituents</strong> across 24 countries, representing approximately <strong>$7.9 trillion</strong> in market capitalization. A structural shift toward semiconductor dominance has created pronounced concentration risk.</p>
+  </div>
+
+  <h3 class="sub-head fade-in">Country Allocation</h3>
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Country</th><th>Weight</th><th class="left">Key Holdings</th><th class="left">Investment Theme</th></tr></thead>
+      <tbody>
+        <tr><td>China</td><td>26.58%</td><td class="left">Alibaba, Tencent, CCB, Meituan</td><td class="left">Tech recovery + AI</td></tr>
+        <tr><td>Taiwan</td><td>21.04%</td><td class="left">TSMC, Hon Hai, MediaTek</td><td class="left">AI semiconductor dominance</td></tr>
+        <tr><td>South Korea</td><td>15.65%</td><td class="left">Samsung, SK Hynix, Hyundai</td><td class="left">Memory / HBM leadership</td></tr>
+        <tr><td>India</td><td>13.34%</td><td class="left">HDFC Bank, Reliance, Infosys</td><td class="left">Credit + digital transformation</td></tr>
+        <tr><td>Brazil</td><td>4.63%</td><td class="left">Petrobras, Vale, Itau</td><td class="left">Rate easing + carry trade</td></tr>
+        <tr><td>Saudi Arabia</td><td>3.72%</td><td class="left">Saudi Aramco, Al Rajhi</td><td class="left">Energy + Vision 2030</td></tr>
+        <tr><td>South Africa</td><td>2.98%</td><td class="left">Naspers, FirstRand</td><td class="left">Commodities + fintech</td></tr>
+        <tr><td>Other (17)</td><td>12.06%</td><td class="left">Various</td><td class="left">Frontier diversification</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight fade-in">
+    <div class="it">Concentration Risk</div>
+    <div class="ib">China + Taiwan + Korea = <strong>63.27%</strong> of the index. The top 10 holdings represent 32.44%, with TSMC alone at 12.49%—having doubled its weight in two years. The top 3 stocks (TSMC, Samsung, SK Hynix) are all semiconductors at 21.3% combined. Equal-weight EM outperformed cap-weight by 7.7pp in 2025.</div>
+  </div>
+
+  <h3 class="sub-head fade-in">Sector Allocation</h3>
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Sector</th><th>Weight</th><th class="left">Key Holdings</th><th class="left">Trend</th></tr></thead>
+      <tbody>
+        <tr><td>Info Technology</td><td>30.34%</td><td class="left">TSMC, Samsung, SK Hynix</td><td class="left">+8.2pp vs. 2023</td></tr>
+        <tr><td>Financials</td><td>21.50%</td><td class="left">HDFC Bank, CCB, ICICI</td><td class="left">India & Saudi growth</td></tr>
+        <tr><td>Consumer Discr.</td><td>11.22%</td><td class="left">Alibaba, Meituan, Hyundai</td><td class="left">China recovery</td></tr>
+        <tr><td>Comm Services</td><td>8.81%</td><td class="left">Tencent, Baidu, Sea Ltd</td><td class="left">AI integration</td></tr>
+        <tr><td>Materials</td><td>7.33%</td><td class="left">Vale, POSCO, Saudi Basic</td><td class="left">Commodity cycle</td></tr>
+        <tr><td>Industrials</td><td>7.14%</td><td class="left">Hon Hai, Samsung Eng.</td><td class="left">Capex + nearshoring</td></tr>
+        <tr><td>Energy</td><td>5.50%</td><td class="left">Reliance, Aramco, Petrobras</td><td class="left">Transition + yield</td></tr>
+        <tr><td>Other</td><td>8.16%</td><td class="left">Healthcare, Utilities, etc.</td><td class="left">Defensive</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 02 VALUATIONS -->
+  <div class="section-banner fade-in"><div class="num">02</div><div class="title">Valuation Landscape</div></div>
+
+  <div class="stats-grid cols-3">
+    <div class="stat-card accent fade-in"><div class="val">13.59×</div><div class="lbl">EM Forward P/E</div></div>
+    <div class="stat-card fade-in fade-d1"><div class="val">20.02×</div><div class="lbl">DM Forward P/E</div></div>
+    <div class="stat-card fade-in fade-d2"><div class="val">39.9×</div><div class="lbl">S&P 500 CAPE</div></div>
+  </div>
+
+  <div class="fade-in">
+    <p class="p">Emerging markets are trading at their <strong>widest valuation discount to DM in over 15 years</strong>. The S&P 500 CAPE ratio of 39.9× sits at more than double its historical mean of 17.3×, while EM earnings growth of 21–29% significantly outpaces the US at 14–16%.</p>
+  </div>
+
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Metric</th><th>MSCI EM</th><th>MSCI World</th><th>S&P 500</th><th>EM Discount</th></tr></thead>
+      <tbody>
+        <tr><td>Trailing P/E</td><td class="hl-green">18.32×</td><td>24.26×</td><td>39.9× (CAPE)</td><td class="hl-green">−24.5%</td></tr>
+        <tr><td>Forward P/E</td><td class="hl-green">13.59×</td><td>20.02×</td><td>22.8×</td><td class="hl-green">−32.1%</td></tr>
+        <tr><td>Price / Book</td><td class="hl-green">2.34×</td><td>3.84×</td><td>5.12×</td><td class="hl-green">−39.1%</td></tr>
+        <tr><td>Dividend Yield</td><td class="hl-green">2.12%</td><td>1.68%</td><td>1.22%</td><td class="hl-green">+26.2%</td></tr>
+        <tr><td>EPS Growth (Est.)</td><td class="hl-green">21–29%</td><td>12–15%</td><td>14–16%</td><td class="hl-green">+50–93%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 03 STOCK ANALYSIS -->
+  <div class="section-banner fade-in"><div class="num">03</div><div class="title">Stock-Level Analysis</div></div>
+
+  <div class="fade-in">
+    <p class="p">Cross-referenced valuation analysis for major MSCI EM holdings using DCF models, analyst consensus, and fundamental metrics.</p>
+  </div>
+
+  <!-- TSMC -->
+  <h3 class="sub-head fade-in">Taiwan Semiconductor (TSMC) — NYSE: TSM</h3>
+
+  <div class="stats-grid cols-4">
+    <div class="stat-card fade-in"><div class="val">12.49%</div><div class="lbl">Index Weight</div></div>
+    <div class="stat-card fade-in fade-d1"><div class="val">$370–390</div><div class="lbl">Share Price</div></div>
+    <div class="stat-card fade-in fade-d2"><div class="val">~$960B</div><div class="lbl">Market Cap</div></div>
+    <div class="stat-card fade-in fade-d3"><div class="val">50%+</div><div class="lbl">Foundry Share</div></div>
+  </div>
+
+  <h4 class="h4 fade-in">Valuation Cross-Reference</h4>
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Methodology</th><th>Fair Value</th><th>Signal</th><th class="left">Basis</th><th>Direction</th></tr></thead>
+      <tbody>
+        <tr><td>DCF Model</td><td>$289–303</td><td class="hl-red">27–29% Overvalued</td><td class="left">2-stage FCF</td><td class="hl-red">SELL</td></tr>
+        <tr><td>Analyst Consensus</td><td>$425–430</td><td class="hl-green">~14% Upside</td><td class="left">30+ analyst avg.</td><td class="hl-green">BUY</td></tr>
+        <tr><td>P/E vs. Semis</td><td>28.9× vs. 43.4×</td><td class="hl-green">33% Discount</td><td class="left">Sector relative</td><td class="hl-green">BUY</td></tr>
+        <tr><td>P/E vs. Peers</td><td>28.9× vs. 57.4×</td><td class="hl-green">50% Discount</td><td class="left">ASML, Nvidia comp</td><td class="hl-green">BUY</td></tr>
+        <tr><td>Fair Ratio Model</td><td>41.4×</td><td class="hl-green">Undervalued</td><td class="left">Proprietary metric</td><td class="hl-green">BUY</td></tr>
+        <tr><td>Community Range</td><td>$55 – $798</td><td class="hl-amber">Wide Dispersion</td><td class="left">Retail narratives</td><td class="hl-amber">NEUTRAL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight fade-in">
+    <div class="it">Valuation Conflict Resolution</div>
+    <div class="ib">DCF and relative methods produce opposing conclusions. The DCF flags 27–29% overvaluation; relative P/E at 28.9× shows a 33–50% discount to peers. <strong>Resolution:</strong> TSMC's irreplaceable positioning (50%+ foundry share, 90%+ of advanced nodes) commands a structural premium that DCF systematically undervalues. At current prices, TSMC is <strong>fairly valued for existing holdings but offers insufficient margin of safety for new capital</strong>. Revenue growth of 20–23% supports the premium but does not justify adding exposure.</div>
+  </div>
+
+  <div class="fade-in">
+    <h4 class="h4">Key Risks</h4>
+    <p class="p">Geopolitical risk around Taiwan remains the primary tail risk. Customer concentration (Apple, Nvidia), single-source EUV dependency on ASML, and rising multi-geography fab capex. Any AI infrastructure spending slowdown directly impacts advanced node demand.</p>
+  </div>
+
+  <!-- SK Hynix -->
+  <h3 class="sub-head fade-in">SK Hynix — KRX: 000660</h3>
+
+  <div class="stats-grid cols-4">
+    <div class="stat-card fade-in"><div class="val">3.10%</div><div class="lbl">Index Weight</div></div>
+    <div class="stat-card fade-in fade-d1"><div class="val">₩949K</div><div class="lbl">Share Price</div></div>
+    <div class="stat-card accent fade-in fade-d2"><div class="val">+233%</div><div class="lbl">1-Year Return</div></div>
+    <div class="stat-card accent fade-in fade-d3"><div class="val">56.8%</div><div class="lbl">DCF Upside</div></div>
+  </div>
+
+  <div class="val-card fade-in">
+    <div class="vc-block"><small>DCF Fair Value</small><div class="big">₩1,321,270</div></div>
+    <div class="vc-block"><small>Current Price</small><div class="med">₩949,000</div></div>
+    <div class="vc-up"><small>Implied Upside</small><div class="big">+56.8%</div></div>
+  </div>
+
+  <div class="fade-in">
+    <p class="p"><strong>Our top conviction pick in emerging markets.</strong> SK Hynix dominates the High Bandwidth Memory (HBM) market critical for AI training and inference. Free cash flow is scaling dramatically: ₩20.9T trailing → ₩41.3T (2026) → ₩53.8T (2027) → ₩104.8T (2035). Memory prices rose 30–50% in 2025 and the HBM supply-demand imbalance is expected to persist through 2027.</p>
+    <p class="p">The combined market cap of Samsung + SK Hynix ($1.14T) now surpasses Alibaba + Tencent ($1.07T) for the first time—a structural shift in EM leadership toward AI infrastructure.</p>
+  </div>
+
+  <!-- Samsung -->
+  <h3 class="sub-head fade-in">Samsung Electronics — KRX: 005930</h3>
+
+  <div class="stats-grid cols-4">
+    <div class="stat-card fade-in"><div class="val">4.74%</div><div class="lbl">Index Weight</div></div>
+    <div class="stat-card fade-in fade-d1"><div class="val">₩84,200</div><div class="lbl">Share Price</div></div>
+    <div class="stat-card fade-in fade-d2"><div class="val">+79%</div><div class="lbl">2025 Return</div></div>
+    <div class="stat-card fade-in fade-d3"><div class="val">HBM4</div><div class="lbl">Qualification</div></div>
+  </div>
+
+  <div class="fade-in">
+    <p class="p">The "Great Recovery" play in AI memory. After trailing SK Hynix in HBM through 2024–25, Samsung has <strong>cleared HBM4 qualification with both Nvidia and AMD</strong>—a potential inflection. Trades at a meaningful discount to SK Hynix, reflecting foundry yield concerns. Significant re-rating potential if HBM4 ramp executes successfully.</p>
+  </div>
+
+  <!-- Chinese Tech -->
+  <h3 class="sub-head fade-in">Chinese Internet: Tencent & Alibaba</h3>
+
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th></th><th>Tencent (0700.HK)</th><th>Alibaba (9988.HK)</th></tr></thead>
+      <tbody>
+        <tr><td>MSCI EM Weight</td><td>4.47%</td><td>3.34%</td></tr>
+        <tr><td>2025 Return</td><td>+42%</td><td>+80%</td></tr>
+        <tr><td>Primary Business</td><td>Social / Gaming / Fintech</td><td>E-commerce / Cloud / AI</td></tr>
+        <tr><td>AI Strategy</td><td>Proprietary LLM development</td><td>Cloud AI infrastructure</td></tr>
+        <tr><td>Catalyst</td><td>AI monetization of WeChat</td><td>Cloud margin expansion</td></tr>
+        <tr><td>Key Risk</td><td>Regulatory overhang</td><td>Competition (PDD, Bytedance)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fade-in">
+    <p class="p">Both benefited from improved US-China trade relations. Combined weight of 7.81% remains well below TSMC alone (12.49%), illustrating the structural shift from internet to semiconductor leadership in EM.</p>
+  </div>
+
+  <!-- 04 INDIA -->
+  <div class="section-banner fade-in"><div class="num">04</div><div class="title">India: Contrarian Opportunity</div></div>
+
+  <div class="stats-grid cols-4">
+    <div class="stat-card fade-in"><div class="val">13.34%</div><div class="lbl">MSCI EM Weight</div></div>
+    <div class="stat-card accent fade-in fade-d1"><div class="val">6.9%</div><div class="lbl">2026 GDP Growth</div></div>
+    <div class="stat-card accent fade-in fade-d2"><div class="val">0th</div><div class="lbl">Allocator Positioning</div></div>
+    <div class="stat-card fade-in fade-d3"><div class="val">~15%</div><div class="lbl">Lending Growth</div></div>
+  </div>
+
+  <div class="fade-in">
+    <p class="p">India is the <strong>most asymmetric country allocation</strong> in emerging markets today. Positioning at the 0–1st percentile among EM allocators—the most extreme underweight in recent history—despite 6.4–6.9% GDP growth and a domestic credit expansion cycle.</p>
+  </div>
+
+  <h3 class="sub-head fade-in">Top Stock Picks</h3>
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Company</th><th>Ticker</th><th>EM Wt</th><th class="left">Sector</th><th class="left">Investment Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>HDFC Bank</td><td>HDB</td><td>1.03%</td><td class="left">Financials</td><td class="left">Largest private bank; 14–16% loan growth; improving asset quality</td></tr>
+        <tr><td>ICICI Bank</td><td>IBN</td><td>0.72%</td><td class="left">Financials</td><td class="left">Strong ROE; RBI rate cuts to 5.25%; digital banking leader</td></tr>
+        <tr><td>Reliance Ind.</td><td>RELI</td><td>0.83%</td><td class="left">Energy/Tel.</td><td class="left">Diversified; 16% PAT increase; Jio digital + retail</td></tr>
+        <tr><td>TCS</td><td>TCS</td><td>0.55%</td><td class="left">IT Services</td><td class="left">FY26 growth 8–10%; cloud/AI transformation deals</td></tr>
+        <tr><td>Infosys</td><td>INFY</td><td>0.48%</td><td class="left">IT Services</td><td class="left">$5B Q2 revenue; cloud/AI/analytics; improving pipeline</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-head fade-in">Sector Themes</h3>
+  <div class="fade-in">
+    <h4 class="h4">Financials (30% of India Market Cap)</h4>
+    <p class="p">Indian banks are in the sweet spot of a credit expansion cycle. The RBI has cut rates 125bps cumulatively in 2025, bringing repo to 5.25%. Loan demand growth of ~15% expected in housing, automobiles, and MSMEs. NPAs at cyclical lows. Axis Bank, Kotak Mahindra, and SBI showing 12–16% loan growth.</p>
+    <h4 class="h4">IT Services (Cloud/AI Transformation)</h4>
+    <p class="p">TCS and Infosys offer exposure to multi-year cloud migration and AI implementation. FY26 growth of 8–10% (TCS) and 3–4% (Infosys) with upside from accelerating Western enterprise AI adoption. Natural USD hedge for INR-based investors.</p>
+    <h4 class="h4">Infrastructure & Pharma</h4>
+    <p class="p">Government capex on roads, railways, and defense. Indian pharma revenue projected at $130–140B by 2030. Sun Pharma, Dr. Reddy's, Apollo Hospitals are representative picks.</p>
+  </div>
+
+  <div class="insight fade-in">
+    <div class="it">Positioning Signal</div>
+    <div class="ib">With India at the <strong>0th percentile</strong> among EM allocators, the setup mirrors previous extreme underweights that preceded multi-quarter outperformance. ETF access: iShares MSCI India (INDA, 0.61% ER) or Franklin FTSE India (FLIN, 275 stocks, <strong>0.19% ER</strong>).</div>
+  </div>
+
+  <!-- 05 PORTFOLIO -->
+  <div class="section-banner fade-in"><div class="num">05</div><div class="title">Portfolio Construction</div></div>
+
+  <div class="fade-in">
+    <p class="p">Balancing index representation with active conviction, managing concentration risk, and implementing position sizing appropriate to each theme's risk profile.</p>
+  </div>
+
+  <h3 class="sub-head fade-in">Model Country Allocation</h3>
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Country</th><th>Index</th><th>Model</th><th>Position</th><th class="left">Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Taiwan</td><td>21.04%</td><td>18–19%</td><td class="hl-red">Underweight</td><td class="left">Reduce TSMC concentration</td></tr>
+        <tr><td>South Korea</td><td>15.65%</td><td>18–20%</td><td class="hl-green">Overweight</td><td class="left">SK Hynix undervaluation; Samsung recovery</td></tr>
+        <tr><td>China</td><td>26.58%</td><td>24–26%</td><td class="hl-red">Slight UW</td><td class="left">Selective: Tencent/Alibaba yes, SOEs neutral</td></tr>
+        <tr><td>India</td><td>13.34%</td><td>16–18%</td><td class="hl-green">Overweight</td><td class="left">Contrarian; extreme positioning; credit cycle</td></tr>
+        <tr><td>Brazil</td><td>4.63%</td><td>5–7%</td><td class="hl-green">Overweight</td><td class="left">Rate easing; BRL carry; nearshoring</td></tr>
+        <tr><td>Other EM</td><td>18.76%</td><td>14–16%</td><td class="hl-red">Underweight</td><td class="left">Reduce tail; focus liquid large-caps</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-head fade-in">Model Sector Allocation</h3>
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Sector</th><th>Index</th><th>Model</th><th>Position</th><th class="left">Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Info Technology</td><td>30.34%</td><td>28–30%</td><td class="hl-red">Slight UW</td><td class="left">Cap TSMC; increase Korea within sector</td></tr>
+        <tr><td>Financials</td><td>21.50%</td><td>24–26%</td><td class="hl-green">Overweight</td><td class="left">India banks + Brazil; structural credit growth</td></tr>
+        <tr><td>Comm Services</td><td>8.81%</td><td>9–10%</td><td class="hl-green">Slight OW</td><td class="left">Tencent AI monetization</td></tr>
+        <tr><td>Consumer Discr.</td><td>11.22%</td><td>10–11%</td><td class="hl-amber">Neutral</td><td class="left">Alibaba conviction; reduce smaller holdings</td></tr>
+        <tr><td>Materials</td><td>7.33%</td><td>6–7%</td><td class="hl-red">Slight UW</td><td class="left">Selective commodity exposure only</td></tr>
+        <tr><td>Energy</td><td>5.50%</td><td>5–6%</td><td class="hl-amber">Neutral</td><td class="left">Reliance for India; Petrobras for yield</td></tr>
+        <tr><td>Other</td><td>15.30%</td><td>13–15%</td><td class="hl-red">Underweight</td><td class="left">Trim to fund overweights</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 06 SCORECARD -->
+  <div class="section-banner fade-in"><div class="num">06</div><div class="title">Conviction Scorecard</div></div>
+
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Stock</th><th class="left">Country</th><th class="left">Theme</th><th>Conviction</th><th class="left">Key Thesis</th></tr></thead>
+      <tbody>
+        <tr><td>SK Hynix</td><td class="left">Korea</td><td class="left">AI Memory</td><td><span class="signal high"><span class="dot"></span>HIGH</span></td><td class="left">DCF 56.8% upside; HBM monopoly; FCF 2× by 2027</td></tr>
+        <tr><td>HDFC Bank</td><td class="left">India</td><td class="left">Credit Cycle</td><td><span class="signal high"><span class="dot"></span>HIGH</span></td><td class="left">0th %ile positioning; 14–16% loan growth; merger upside</td></tr>
+        <tr><td>Samsung</td><td class="left">Korea</td><td class="left">HBM Recovery</td><td><span class="signal med-high"><span class="dot"></span>MED-HIGH</span></td><td class="left">HBM4 qualified; deep discount to SK Hynix</td></tr>
+        <tr><td>Alibaba</td><td class="left">China</td><td class="left">AI Cloud</td><td><span class="signal medium"><span class="dot"></span>MEDIUM</span></td><td class="left">+80% still not fully valued; cloud AI infrastructure</td></tr>
+        <tr><td>Tencent</td><td class="left">China</td><td class="left">AI / Social</td><td><span class="signal medium"><span class="dot"></span>MEDIUM</span></td><td class="left">WeChat AI monetization; gaming recovery</td></tr>
+        <tr><td>ICICI Bank</td><td class="left">India</td><td class="left">Credit Cycle</td><td><span class="signal medium"><span class="dot"></span>MEDIUM</span></td><td class="left">RBI cuts; digital banking; strong ROE</td></tr>
+        <tr><td>Reliance</td><td class="left">India</td><td class="left">Diversified</td><td><span class="signal medium"><span class="dot"></span>MEDIUM</span></td><td class="left">Jio + retail engines; 16% PAT growth</td></tr>
+        <tr><td>TCS</td><td class="left">India</td><td class="left">Digital Transf.</td><td><span class="signal med-low"><span class="dot"></span>MED-LOW</span></td><td class="left">Steady 8–10% growth; premium valuation</td></tr>
+        <tr><td>TSMC</td><td class="left">Taiwan</td><td class="left">AI Semis</td><td><span class="signal hold"><span class="dot"></span>HOLD</span></td><td class="left">Fair value; concentration + geopolitical risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 07 ETF -->
+  <div class="section-banner fade-in"><div class="num">07</div><div class="title">ETF Implementation</div></div>
+
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>ETF</th><th>AUM</th><th>ER</th><th>Stocks</th><th class="left">Notes</th></tr></thead>
+      <tbody>
+        <tr><td>iShares EM (EEM)</td><td>$128B</td><td>0.68%</td><td>1,196</td><td class="left">Cap-weighted benchmark; highest liquidity</td></tr>
+        <tr><td>Vanguard EM (VWO)</td><td>$82B</td><td>0.06%</td><td>6,200+</td><td class="left">Excludes Korea; broadest; lowest cost</td></tr>
+        <tr><td>Schwab EM (SCHE)</td><td>$12B</td><td>0.07%</td><td>2,100+</td><td class="left">FTSE index; competitive cost</td></tr>
+        <tr><td>Avantis EM (AVEM)</td><td>$6B</td><td>0.33%</td><td>3,400+</td><td class="left">Factor: small-cap, value, profitability</td></tr>
+        <tr><td>KraneShares (KWEB)</td><td>$5B</td><td>0.68%</td><td>50+</td><td class="left">China internet concentration</td></tr>
+        <tr><td>iShares India (INDA)</td><td>$9B</td><td>0.61%</td><td>165</td><td class="left">Broad India; financials 30%</td></tr>
+        <tr><td>Franklin India (FLIN)</td><td>$3B</td><td>0.19%</td><td>275</td><td class="left">Broader India; lowest cost India ETF</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight fade-in">
+    <div class="it">Implementation Strategy</div>
+    <div class="ib">A <strong>core-satellite approach</strong> combining VWO (0.06% ER) for broad exposure with FLIN (India overweight) and KWEB (China tech conviction) achieves model portfolio weights while keeping blended cost below 0.15%. For Korea semiconductor exposure, direct ADR purchase or EWY is required, as VWO excludes Korea.</div>
+  </div>
+
+  <!-- 08 RISK -->
+  <div class="section-banner fade-in"><div class="num">08</div><div class="title">Risk Matrix</div></div>
+
+  <div class="tbl-wrap fade-in">
+    <table class="tbl">
+      <thead><tr><th>Risk Factor</th><th>Prob.</th><th>Impact</th><th class="left">Description</th></tr></thead>
+      <tbody>
+        <tr><td>Taiwan Strait</td><td class="hl-green">LOW</td><td class="hl-red">SEVERE</td><td class="left">TSMC disruption removes 12.49% of index</td></tr>
+        <tr><td>AI Capex Pullback</td><td class="hl-amber">MED</td><td class="hl-red">HIGH</td><td class="left">Hyperscaler cuts hit semis; memory prices reverse</td></tr>
+        <tr><td>DXY Strength</td><td class="hl-amber">MED</td><td class="hl-amber">MED</td><td class="left">Dollar rally erases EM gains; capital outflows</td></tr>
+        <tr><td>China Re-regulation</td><td class="hl-amber">LOW-MED</td><td class="hl-amber">MED</td><td class="left">Tech sector impacts Alibaba, Tencent valuations</td></tr>
+        <tr><td>India Premium</td><td class="hl-amber">MED</td><td class="hl-amber">LOW-MED</td><td class="left">Growth priced in; P/E expansion limits returns</td></tr>
+        <tr><td>TSMC Concentration</td><td class="hl-green">LOW</td><td class="hl-red">HIGH</td><td class="left">Negative event disproportionately impacts EM</td></tr>
+        <tr><td>Memory Normalization</td><td class="hl-amber">MED</td><td class="hl-amber">MED</td><td class="left">HBM demand plateaus; DCF revision needed</td></tr>
+        <tr><td>EM Currency Contagion</td><td class="hl-green">LOW</td><td class="hl-red">HIGH</td><td class="left">Single-country crisis spreads to asset class</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 09 KEY TAKEAWAYS -->
+  <div class="section-banner fade-in"><div class="num">09</div><div class="title">Key Takeaways</div></div>
+
+  <div class="tk-card fade-in">
+    <div class="tk-num">01</div>
+    <div class="tk-body"><div class="tk-t">EM Valuations Are Compelling</div><div class="tk-b">32% forward P/E discount to DM, with 21–29% earnings growth vs. 14–16% for the US. S&P 500 CAPE at 39.9× is more than double the historical mean.</div></div>
+  </div>
+  <div class="tk-card fade-in fade-d1">
+    <div class="tk-num">02</div>
+    <div class="tk-body"><div class="tk-t">Stock Selection Matters More Than Ever</div><div class="tk-b">Top 10 holdings drive 32% of the index. Equal-weight outperformed cap-weight by 7.7pp in 2025. Active picking or alternative weighting adds meaningful value.</div></div>
+  </div>
+  <div class="tk-card fade-in fade-d2">
+    <div class="tk-num">03</div>
+    <div class="tk-body"><div class="tk-t">SK Hynix Is the Top Conviction Pick</div><div class="tk-b">56.8% DCF upside, dominant HBM positioning, exponential FCF growth. Samsung provides cheaper recovery exposure to the same theme.</div></div>
+  </div>
+  <div class="tk-card fade-in fade-d3">
+    <div class="tk-num">04</div>
+    <div class="tk-body"><div class="tk-t">India Is the Contrarian Overweight</div><div class="tk-b">0th percentile positioning, 6.9% GDP growth, domestic credit expansion. HDFC Bank and ICICI Bank are the preferred vehicles.</div></div>
+  </div>
+  <div class="tk-card fade-in fade-d4">
+    <div class="tk-num">05</div>
+    <div class="tk-body"><div class="tk-t">TSMC Is a Hold, Not a Buy</div><div class="tk-b">Conflicting valuation signals at 12.49% index weight. Fair value with concentration and geopolitical risk. Redirect new capital to Korea and India.</div></div>
+  </div>
+  <div class="tk-card fade-in">
+    <div class="tk-num">06</div>
+    <div class="tk-body"><div class="tk-t">Manage Concentration Actively</div><div class="tk-b">China + Taiwan + Korea = 63%. Diversify toward India (16–18%) and Brazil (5–7%). Maintain semi exposure through Korea rather than TSMC.</div></div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer fade-in">
+    <div class="dt">Important Disclosures</div>
+    <div class="db">This document is for informational and educational purposes only and does not constitute investment advice, a recommendation, or an offer to buy or sell any securities. Data reflects conditions as of late February 2026 and may not reflect current market conditions. Past performance is not indicative of future results. Investors should conduct their own due diligence and consult with a qualified financial advisor before making investment decisions. Emerging market investments involve additional risks including currency fluctuations, political instability, and liquidity constraints.</div>
+  </div>
+
+</div>
+
+<script>
+// Scroll-triggered fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Animated counters
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = parseFloat(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const isInt = Number.isInteger(target);
+  let started = false;
+
+  const countObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !started) {
+      started = true;
+      const duration = 1200;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = (isInt ? Math.round(current) : current.toFixed(1)) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = (isInt ? target : target.toFixed(1)) + suffix;
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.3 });
+  countObserver.observe(el);
+});
+</script>
+</body>
+</html>
